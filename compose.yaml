@@ -1,0 +1,40 @@
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: botiquin_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: secret123
+      POSTGRES_DB: botiquin
+    ports:
+      - "5435:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - botiquin_net
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: botiquin_pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@botiquin.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+      PGADMIN_CONFIG_SERVER_MODE: 'True'
+    ports:
+      - "5052:80"
+    # Eliminamos el volumen pgadmin_data
+    networks:
+      - botiquin_net
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_data:
+  # pgadmin_data:   ← Eliminado
+
+networks:
+  botiquin_net:
+    driver: bridge
