@@ -11,14 +11,16 @@ type JwtPayload = {
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
   constructor() {
+    console.log('JwtStrategy inicializada');
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
-      secretOrKey: process.env.JWT_SECRET ?? 'SUPER_SECRETO',
+      secretOrKey: process.env.JWT_SECRET || 'miClaveSecreta123',
     });
   }
 
   validate(payload: JwtPayload) {
+    console.log('Payload recibido:', payload);
     return { userId: payload.sub, usuario: payload.usuario, rol: payload.rol };
   }
 }
