@@ -42,6 +42,10 @@ lerna-debug.log*
 .env.production.local
 .env.local
 
+# Ignorar todos los archivos YAML
+*.yaml
+*.yml
+
 # temp directory
 .temp
 .tmp
