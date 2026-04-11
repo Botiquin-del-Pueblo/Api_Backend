@@ -1,25 +1,38 @@
-import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  ManyToOne,
+  JoinColumn,
+} from 'typeorm';
+import { Rol } from './rol.entity';
+import { CentroSalud } from './centro-salud.entity';
 
 @Entity('usuarios')
 export class Usuario {
   @PrimaryGeneratedColumn()
-  id: number;
+  id_user: number;
 
-  @Column({ length: 100 })
-  nombre: string;
+  @Column({ name: 'id_centro', nullable: true })
+  idCentro: number | null;
+
+  @Column({ name: 'nombre_completo', length: 150 })
+  nombreCompleto: string;
 
   @Column({ length: 50, unique: true })
-  usuario: string;
+  username: string;
 
-  @Column({ length: 255 })
-  password: string; // luego hashearemos con bcrypt
+  @Column({ name: 'password_hash', length: 255 })
+  passwordHash: string;
 
-  @Column({ type: 'enum', enum: ['admin', 'doctor'], default: 'doctor' })
-  rol: string;
+  @Column({ type: 'boolean', default: true })
+  estado: boolean;
 
-  @Column({ default: true })
-  activo: boolean;
+  @ManyToOne(() => Rol)
+  @JoinColumn({ name: 'id_role' })
+  rol: Rol;
 
-  @Column({ type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
-  fecha_creacion: Date;
+  @ManyToOne(() => CentroSalud, { nullable: true })
+  @JoinColumn({ name: 'id_centro' })
+  centro: CentroSalud | null;
 }
