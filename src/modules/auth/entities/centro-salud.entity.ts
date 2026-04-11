@@ -1,5 +1,5 @@
 import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm';
-import { Usuario } from './usuario.entity';
+import { User } from './user.entity';
 
 @Entity('centros_salud')
 export class CentroSalud {
@@ -15,6 +15,6 @@ export class CentroSalud {
   @Column({ length: 255, nullable: true })
   direccion: string;
 
-  @OneToMany(() => Usuario, (usuario) => usuario.centro)
-  usuarios: Usuario[];
+  @OneToMany(() => User, (user) => user.centro)
+  users: User[];
 }
