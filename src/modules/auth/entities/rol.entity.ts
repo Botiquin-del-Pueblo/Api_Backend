@@ -1,5 +1,6 @@
 import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm';
-import { Usuario } from './usuario.entity';
+import { User } from './user.entity';
+import { ValidRoles } from '../interfaces';
 
 @Entity('roles')
 export class Rol {
@@ -7,8 +8,8 @@ export class Rol {
   id_role: number;
 
   @Column({ length: 50, unique: true })
-  nombre: string;
+  nombre: ValidRoles;
 
-  @OneToMany(() => Usuario, (usuario) => usuario.rol)
-  usuarios: Usuario[];
+  @OneToMany(() => User, (user) => user.rol)
+  users: User[];
 }

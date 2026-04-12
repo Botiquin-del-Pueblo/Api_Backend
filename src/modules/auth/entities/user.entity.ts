@@ -4,12 +4,14 @@ import {
   Column,
   ManyToOne,
   JoinColumn,
+  BeforeInsert,
+  BeforeUpdate,
 } from 'typeorm';
 import { Rol } from './rol.entity';
 import { CentroSalud } from './centro-salud.entity';
 
 @Entity('usuarios')
-export class Usuario {
+export class User {
   @PrimaryGeneratedColumn()
   id_user: number;
 
@@ -22,7 +24,7 @@ export class Usuario {
   @Column({ length: 50, unique: true })
   username: string;
 
-  @Column({ name: 'password_hash', length: 255 })
+  @Column({ name: 'password_hash', length: 255, select: false })
   passwordHash: string;
 
   @Column({ type: 'boolean', default: true })
@@ -35,4 +37,10 @@ export class Usuario {
   @ManyToOne(() => CentroSalud, { nullable: true })
   @JoinColumn({ name: 'id_centro' })
   centro: CentroSalud | null;
+
+  @BeforeInsert()
+  @BeforeUpdate()
+  normalizeUsername() {
+    this.username = this.username.toLowerCase().trim();
+  }
 }
