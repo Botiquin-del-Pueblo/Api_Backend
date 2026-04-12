@@ -5,6 +5,8 @@ import {
   IsOptional,
   IsInt,
   IsBoolean,
+  ValidateIf,
+  IsDefined,
 } from 'class-validator';
 
 export class CreateUserDto {
@@ -28,7 +30,8 @@ export class CreateUserDto {
   @IsInt()
   id_role: number;
 
-  @IsOptional()
-  @IsInt()
+  @ValidateIf((o: CreateUserDto) => o.id_role === 2)
+  @IsDefined({ message: 'id_centro es obligatorio para admin_centro' })
+  @IsInt({ message: 'id_centro debe ser un entero válido' })
   id_centro?: number | null;
 }

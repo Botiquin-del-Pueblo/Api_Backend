@@ -6,12 +6,14 @@ import { Auth } from './decorators/auth.decorator';
 import { GetUser } from './decorators/get-user.decorator';
 import { GetCentroId } from './decorators/get-centro-id.decorator';
 import { User } from './entities/user.entity';
+import { ValidRoles } from './interfaces';
 
 @Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
   @Post('register')
+  @Auth(ValidRoles.admin_sistema)
   create(@Body() createUserDto: CreateUserDto) {
     return this.authService.create(createUserDto);
   }
