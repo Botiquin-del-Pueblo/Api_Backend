@@ -10,10 +10,10 @@ import { ValidRoles } from './interfaces';
 
 @Controller('auth')
 export class AuthController {
-  constructor(private readonly authService: AuthService) {}
+  constructor(private readonly authService: AuthService) { }
 
   @Post('register')
-  @Auth(ValidRoles.admin_sistema)
+
   create(@Body() createUserDto: CreateUserDto) {
     return this.authService.create(createUserDto);
   }

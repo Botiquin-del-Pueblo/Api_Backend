@@ -10,10 +10,12 @@ import { Rol } from './entities/rol.entity';
 import { CentroSalud } from './entities/centro-salud.entity';
 import { JwtStrategy } from './strategies/jwt.strategy';
 import { UserRoleGuard } from './guards';
+import { CentrosController } from './centros.controller';
+import { CentrosService } from './centros.service';
 
 @Module({
-  controllers: [AuthController],
-  providers: [AuthService, JwtStrategy, UserRoleGuard],
+  controllers: [AuthController, CentrosController],
+  providers: [AuthService, JwtStrategy, UserRoleGuard, CentrosService],
   imports: [
     TypeOrmModule.forFeature([User, Rol, CentroSalud]),
     PassportModule.register({ defaultStrategy: 'jwt' }),
@@ -35,4 +37,4 @@ import { UserRoleGuard } from './guards';
     UserRoleGuard,
   ],
 })
-export class AuthModule {}
+export class AuthModule { }
