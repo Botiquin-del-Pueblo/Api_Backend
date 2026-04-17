@@ -1,6 +1,20 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, Query } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  Query,
+} from '@nestjs/common';
 import { MedicamentosService } from './medicamentos.service';
-import { CreateCategoriaDto, UpdateCategoriaDto, CreateMedicamentoDto, UpdateMedicamentoDto } from './dto';
+import {
+  CreateCategoriaDto,
+  UpdateCategoriaDto,
+  CreateMedicamentoDto,
+  UpdateMedicamentoDto,
+} from './dto';
 
 @Controller('medicamentos')
 export class MedicamentosController {
@@ -23,7 +37,10 @@ export class MedicamentosController {
   }
 
   @Patch('categorias/:id')
-  updateCategoria(@Param('id') id: string, @Body() updateCategoriaDto: UpdateCategoriaDto) {
+  updateCategoria(
+    @Param('id') id: string,
+    @Body() updateCategoriaDto: UpdateCategoriaDto,
+  ) {
     return this.medicamentosService.updateCategoria(+id, updateCategoriaDto);
   }
 
@@ -49,8 +66,14 @@ export class MedicamentosController {
   }
 
   @Patch(':id')
-  updateMedicamento(@Param('id') id: string, @Body() updateMedicamentoDto: UpdateMedicamentoDto) {
-    return this.medicamentosService.updateMedicamento(+id, updateMedicamentoDto);
+  updateMedicamento(
+    @Param('id') id: string,
+    @Body() updateMedicamentoDto: UpdateMedicamentoDto,
+  ) {
+    return this.medicamentosService.updateMedicamento(
+      +id,
+      updateMedicamentoDto,
+    );
   }
 
   @Delete(':id')

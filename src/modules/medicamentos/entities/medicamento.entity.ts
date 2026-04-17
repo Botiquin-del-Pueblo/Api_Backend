@@ -1,5 +1,13 @@
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, JoinColumn } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  ManyToOne,
+  JoinColumn,
+  OneToMany,
+} from 'typeorm';
 import { Categoria } from './categoria.entity';
+import { Lote } from '../../lotes/entities/lote.entity';
 
 @Entity('medicamentos')
 export class Medicamento {
@@ -18,4 +26,7 @@ export class Medicamento {
   @ManyToOne(() => Categoria)
   @JoinColumn({ name: 'id_categoria' })
   categoria!: Categoria;
+
+  @OneToMany(() => Lote, (lote) => lote.medicamento)
+  lotes!: Lote[];
 }
