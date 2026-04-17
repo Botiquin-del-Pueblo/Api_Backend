@@ -8,6 +8,8 @@ import {
   Delete,
   Query,
 } from '@nestjs/common';
+import { Auth } from '../auth/decorators/auth.decorator';
+import { ValidRoles } from '../auth/interfaces';
 import { MedicamentosService } from './medicamentos.service';
 import {
   CreateCategoriaDto,
@@ -18,10 +20,11 @@ import {
 
 @Controller('medicamentos')
 export class MedicamentosController {
-  constructor(private readonly medicamentosService: MedicamentosService) {}
+  constructor(private readonly medicamentosService: MedicamentosService) { }
 
   // Endpoints para Categorias
   @Post('categorias')
+  @Auth(ValidRoles.admin_sistema)
   createCategoria(@Body() createCategoriaDto: CreateCategoriaDto) {
     return this.medicamentosService.createCategoria(createCategoriaDto);
   }
@@ -51,6 +54,7 @@ export class MedicamentosController {
 
   // Endpoints para Medicamentos
   @Post()
+  @Auth(ValidRoles.admin_sistema)
   createMedicamento(@Body() createMedicamentoDto: CreateMedicamentoDto) {
     return this.medicamentosService.createMedicamento(createMedicamentoDto);
   }
