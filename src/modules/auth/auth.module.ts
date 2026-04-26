@@ -18,7 +18,7 @@ import { CentrosService } from './centros.service';
   providers: [AuthService, JwtStrategy, UserRoleGuard, CentrosService],
   imports: [
     TypeOrmModule.forFeature([User, Rol, CentroSalud]),
-    PassportModule.register({ defaultStrategy: 'jwt' }),
+    PassportModule.register({ defaultStrategy: 'jwt', session: false }),
     ConfigModule,
     JwtModule.registerAsync({
       imports: [ConfigModule],

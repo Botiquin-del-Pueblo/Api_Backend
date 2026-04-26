@@ -1,9 +1,20 @@
-export class CreateDetalleDespachoDto {
-    id_lote!: number;
-    id_centro_destino!: number;
-    cantidad!: number;
-}
+import { IsInt, Min } from 'class-validator';
 
-export class CreateDespachoDto {
-    detalles!: CreateDetalleDespachoDto[];
+export class CreateDetalleDespachoDto {
+
+  @IsInt()
+  @Min(1)
+  id_despacho: number;
+
+  @IsInt()
+  @Min(1)
+  id_centro_destino: number;
+
+  @IsInt()
+  @Min(1)
+  id_lote: number;
+
+  @IsInt()
+  @Min(1)
+  cantidad: number;
 }
