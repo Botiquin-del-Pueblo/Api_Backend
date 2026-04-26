@@ -1,16 +1,17 @@
 import { Module } from '@nestjs/common';
-import { ConfigModule, ConfigService } from '@nestjs/config'; // Importa ConfigService
+import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AuthModule } from './modules/auth/auth.module';
 import { MedicamentosModule } from './modules/medicamentos/medicamentos.module';
 import { LotesModule } from './modules/lotes/lotes.module';
 import { DespachosModule } from './modules/despachos/despachos.module';
 import { DispensacionesModule } from './modules/dispensaciones/dispensaciones.module';
+import { PacientesModule } from './modules/pacientes/pacientes.module';
 
 @Module({
   imports: [
     ConfigModule.forRoot({
-      isGlobal: true, // Hace que el .env esté disponible en todo el proyecto
+      isGlobal: true,
     }),
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
@@ -20,10 +21,10 @@ import { DispensacionesModule } from './modules/dispensaciones/dispensaciones.mo
        host: '127.0.0.1',
        port: 5435,
        username: 'admin',
-       password: 'secret123', // Escríbela a mano, sin variables
+       password: 'secret123', 
        database: 'botiquin',
        autoLoadEntities: true,
-       synchronize: true, // Mantén esto en true si quieres que TypeORM siga gestionando tus tablas
+       synchronize: true, 
       }),
     }),
     AuthModule,
@@ -31,6 +32,7 @@ import { DispensacionesModule } from './modules/dispensaciones/dispensaciones.mo
     LotesModule,
     DespachosModule,
     DispensacionesModule,
+    PacientesModule,
   ],
 })
 export class AppModule { }
