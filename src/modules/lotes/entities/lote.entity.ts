@@ -15,8 +15,8 @@ export class Lote {
   @Column({ name: 'codigo_lote', type: 'varchar', length: 60 })
   codigo_lote!: string;
 
-  @Column({ name: 'fecha_venecimiento', type: 'date' })
-  fecha_venecimiento!: Date;
+  @Column({ name: 'fecha_vencimiento', type: 'date' })
+  fecha_vencimiento!: Date;
 
   @ManyToOne(() => Medicamento, { nullable: false })
   @JoinColumn({ name: 'id_medicamento' })

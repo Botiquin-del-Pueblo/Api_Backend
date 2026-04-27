@@ -7,6 +7,7 @@ import { Medicamento } from '../medicamentos/entities/medicamento.entity';
 import { LotesController } from './lotes.controller';
 import { LotesService } from './lotes.service';
 import { AuthModule } from '../auth/auth.module';
+import { LotesCronService } from './lotes-cron.service';
 
 @Module({
   imports: [
@@ -19,6 +20,6 @@ import { AuthModule } from '../auth/auth.module';
     ]),
   ],
   controllers: [LotesController],
-  providers: [LotesService],
+  providers: [LotesService,LotesCronService],
 })
 export class LotesModule {}
